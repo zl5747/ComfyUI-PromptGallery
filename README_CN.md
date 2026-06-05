@@ -2,11 +2,13 @@
 
 批量文生图 + Qwen3-VL 自动评分 + 交互式 HTML 报告管理。
 
+B站视频教程：https://space.bilibili.com/500465136
+
 ## 安装
 
 ```bash
 cd ComfyUI/custom_nodes
-git clone https://github.com/你的用户名/ComfyUI-PromptGallery.git
+git clone https://github.com/zl5747/ComfyUI-PromptGallery.git
 pip install transformers
 ```
 

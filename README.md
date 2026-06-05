@@ -6,7 +6,7 @@ Batch text-to-image generation + Qwen3-VL auto scoring + interactive HTML report
 
 ```bash
 cd ComfyUI/custom_nodes
-git clone https://github.com/你的用户名/ComfyUI-PromptGallery.git
+git clone https://github.com/zl5747/ComfyUI-PromptGallery.git
 pip install transformers
 ```
 
