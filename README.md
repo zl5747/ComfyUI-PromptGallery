@@ -29,6 +29,7 @@ Two example workflows are provided in `workflows/` — drag and drop into ComfyU
 | `workflows/PromptGallery_NoScore.json` | Simplified version without scoring |
 
 ![Scoring Workflow](assets/workflow_scoring.png)
+![NoScore Workflow](assets/workflow_noscore.png)
 
 ## Nodes
 

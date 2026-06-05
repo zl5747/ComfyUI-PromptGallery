@@ -31,6 +31,7 @@ ComfyUI/models/LLM/
 | `workflows/PromptGallery_NoScore.json` | 简化版，不含评分 |
 
 ![带评分工作流](assets/workflow_scoring.png)
+![无评分工作流](assets/workflow_noscore.png)
 
 ## 4 个节点
 
