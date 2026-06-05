@@ -1,0 +1,789 @@
+{
+  "id": "4f2b8b8f-a65f-49fe-b8f1-4e574f31c530",
+  "revision": 0,
+  "last_node_id": 56,
+  "last_link_id": 89,
+  "nodes": [
+    {
+      "id": 24,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        510.0489231598161,
+        396.0515602678002
+      ],
+      "size": [
+        140,
+        26
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            20
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 11,
+      "type": "CLIPLoader",
+      "pos": [
+        110.89046605779816,
+        332.21123631467646
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "Z-image-turbo-text_encoder.safetensors",
+        "stable_diffusion",
+        "default"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "KSampler",
+      "pos": [
+        861.7264103404542,
+        194.21569626188054
+      ],
+      "size": [
+        315,
+        317
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 10
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 4
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 20
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        1114043636719765,
+        "randomize",
+        8,
+        1,
+        "euler",
+        "normal",
+        1
+      ]
+    },
+    {
+      "id": 25,
+      "type": "VAELoader",
+      "pos": [
+        1188.4549404186919,
+        317.0148049434839
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "z-image-turbo_vae.safetensors"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [
+        415,
+        186
+      ],
+      "size": [
+        422.8125,
+        164.28125
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 11
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 76
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            4,
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "beautiful scenery nature glass bottle landscape, , purple galaxy bottle,"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "VAEDecode",
+      "pos": [
+        1209.4989817181795,
+        192.81235791496917
+      ],
+      "size": [
+        225,
+        71.765625
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 7
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            41,
+            45
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 37,
+      "type": "VRAMCleanup",
+      "pos": [
+        1204.610281824314,
+        502.14544461298425
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "anything",
+          "shape": 7,
+          "type": "*",
+          "link": 41
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "*",
+          "links": [
+            84
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VRAMCleanup"
+      },
+      "widgets_values": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": 10,
+      "type": "UNETLoader",
+      "pos": [
+        106.79215416069064,
+        194.66109166240125
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "Z-Image-Turbo.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 34,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -172.19543628234547,
+        671.1226410862834
+      ],
+      "size": [
+        436.10814932591416,
+        618.5578834629765
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            75
+          ]
+        }
+      ],
+      "title": "prompts_text",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "1. cinematic close-up portrait of a middle-aged cowboy with weathered skin, piercing blue eyes, worn leather hat, golden hour backlight, dust particles in the air, 8K ultra detailed\n2. a solitary Victorian-era woman in a flowing black gown standing on a windswept cliff overlooking a stormy sea, dramatic clouds, Gothic atmosphere, oil painting style\n3. cyberpunk street scene in rainy New York, neon reflections on wet asphalt, a woman in a transparent raincoat holding a holographic umbrella, cinematic lighting, blade runner aesthetic\n4. ancient Greek marble statue of Athena in a ruined temple, dappled sunlight filtering through broken columns, ivy creeping up the stone, photorealistic render, muted gold and white tones\n5. cozy Scandinavian cabin interior at dusk, warm fireplace glow, snow falling outside the window, a person reading by candlelight, hygge atmosphere, soft film grain\n6. baroque still life with a silver chalice, overripe pomegranates, a skull half-hidden in shadow, dramatic chiaroscuro lighting, dark oil painting, museum quality\n7. a lone astronaut standing on an alien planet with two purple moons, surreal crimson desert, crystal formations glowing in the distance, sci-fi concept art, wide cinematic shot\n8. Art Deco jazz club interior, a singer in a sequined gold dress under a spotlight, cigarette smoke swirling in the air, rich velvet curtains, 1920s atmosphere, warm sepia tones\n9. post-apocalyptic London, Big Ben overgrown with vines, a survivor in weathered tactical gear scavenging through rubble, muted desaturated palette, photorealistic\n10. ethereal elven queen in a moonlit forest clearing, silver hair flowing in magical wind, glowing fireflies, translucent silk gown, fantasy illustration, soft focus dreamlike\n"
+      ]
+    },
+    {
+      "id": 35,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        279.20477544624293,
+        673.456605426409
+      ],
+      "size": [
+        471.3116046783158,
+        614.8451865344528
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "title": "scoring_instruction",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "You are a strict AI image quality evaluator. Score this image on the following dimensions, each 1-100.\n\n=== Scoring Dimensions ===\n\n1. Prompt Alignment: Check every element from the original prompt (subject, scene, action, style, lighting, color, composition) against the image. Deduct 10 points per irrelevant element present, 20 points per key element missing.\n\n2. Composition & Layout: Is the subject well-placed? Is the frame balanced? Are visual leading lines clear? Is space used effectively? Chaotic composition ≤30, basic centered ≈50, well-designed ≥70.\n\n3. Color & Lighting: Are colors harmonious? Is light direction consistent? Are shadows and highlights realistic? Does tone match the scene? Dirty colors or conflicting light sources ≤40.\n\n4. Detail & Anatomy: Are hands/face/limbs natural and free of deformities? Are edges clean? Are textures convincing? Wrong finger count or distorted joints ≤30, blurry or merged edges ≤50.\n\n5. Overall Aesthetics: Does the image have visual impact and artistic appeal? Is the style consistent? Does it meet the quality expected of its style? Bland 40-50, notable ≥70, stunning ≥90.\n\n=== Rules ===\n- Score each dimension independently. A strong dimension does not excuse a weak one.\n- Do not go easy. Most AI-generated images score only 50-70 on detail/anatomy; very few reach 90+.\n- Do not calculate a total. Output five dimension scores only.\n\nOriginal prompt: \"{prompt}\"\n\nReturn JSON only:\n{\"prompt_alignment\": XX, \"composition\": XX, \"lighting_color\": XX, \"detail_anatomy\": XX, \"overall_aesthetics\": XX, \"comment\": \"one-sentence summary\", \"reverse_prompt\": \"describe the image purely from what you see, ignoring the original prompt\", \"suggested_prompt\": \"enhance missing elements or refine the original prompt\", \"improvement_advice\": \"identify weak points in the prompt and suggest fixes\"}"
+      ]
+    },
+    {
+      "id": 38,
+      "type": "PreviewImage",
+      "pos": [
+        1474.73730007806,
+        195.3906354270807
+      ],
+      "size": [
+        292.90001342773394,
+        246
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 45
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 5,
+      "type": "EmptyLatentImage",
+      "pos": [
+        425.66338654364057,
+        422.08181188391484
+      ],
+      "size": [
+        399.6999261474609,
+        144.8500335693359
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        768,
+        1024,
+        1
+      ]
+    },
+    {
+      "id": 56,
+      "type": "ReportAndPack",
+      "pos": [
+        1152.466614880217,
+        1038.774195435684
+      ],
+      "size": [
+        315.2097932092943,
+        139.04195864185886
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "trigger",
+          "type": "STRING",
+          "link": 83
+        }
+      ],
+      "outputs": [
+        {
+          "name": "zip_path",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ReportAndPack"
+      },
+      "widgets_values": [
+        "output",
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 53,
+      "type": "PromptListLoader",
+      "pos": [
+        771.1899802865871,
+        685.6555473904334
+      ],
+      "size": [
+        428.41753474673703,
+        224.54247155982148
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompts_text",
+          "type": "STRING",
+          "widget": {
+            "name": "prompts_text"
+          },
+          "link": 75
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompt_list",
+          "shape": 6,
+          "type": "STRING",
+          "links": [
+            76,
+            89
+          ]
+        },
+        {
+          "name": "prompt_index",
+          "shape": 6,
+          "type": "INT",
+          "links": [
+            88
+          ]
+        },
+        {
+          "name": "seed_list",
+          "shape": 6,
+          "type": "INT",
+          "links": [
+            80
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PromptListLoader"
+      },
+      "widgets_values": [
+        "",
+        2
+      ]
+    },
+    {
+      "id": 55,
+      "type": "ImageMetadataSaver",
+      "pos": [
+        1216.7256551336109,
+        685.8983304585934
+      ],
+      "size": [
+        323.78935440164764,
+        234
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 84
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": 80
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 89
+        },
+        {
+          "name": "prompt_index",
+          "type": "INT",
+          "widget": {
+            "name": "prompt_index"
+          },
+          "link": 88
+        }
+      ],
+      "outputs": [
+        {
+          "name": "filepath",
+          "shape": 6,
+          "type": "STRING",
+          "links": [
+            83
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageMetadataSaver"
+      },
+      "widgets_values": [
+        0,
+        "",
+        1,
+        "",
+        "output"
+      ]
+    }
+  ],
+  "links": [
+    [
+      2,
+      5,
+      0,
+      3,
+      3,
+      "LATENT"
+    ],
+    [
+      4,
+      6,
+      0,
+      3,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      7,
+      3,
+      0,
+      8,
+      0,
+      "LATENT"
+    ],
+    [
+      10,
+      10,
+      0,
+      3,
+      0,
+      "MODEL"
+    ],
+    [
+      11,
+      11,
+      0,
+      6,
+      0,
+      "CLIP"
+    ],
+    [
+      19,
+      6,
+      0,
+      24,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      20,
+      24,
+      0,
+      3,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      21,
+      25,
+      0,
+      8,
+      1,
+      "VAE"
+    ],
+    [
+      41,
+      8,
+      0,
+      37,
+      0,
+      "IMAGE"
+    ],
+    [
+      45,
+      8,
+      0,
+      38,
+      0,
+      "IMAGE"
+    ],
+    [
+      75,
+      34,
+      0,
+      53,
+      0,
+      "STRING"
+    ],
+    [
+      76,
+      53,
+      0,
+      6,
+      1,
+      "STRING"
+    ],
+    [
+      80,
+      53,
+      2,
+      55,
+      1,
+      "INT"
+    ],
+    [
+      83,
+      55,
+      0,
+      56,
+      0,
+      "STRING"
+    ],
+    [
+      84,
+      37,
+      0,
+      55,
+      0,
+      "IMAGE"
+    ],
+    [
+      88,
+      53,
+      1,
+      55,
+      3,
+      "INT"
+    ],
+    [
+      89,
+      53,
+      0,
+      55,
+      2,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Sampling & Generation",
+      "bounding": [
+        95.37123406163695,
+        116,
+        1682.266079444157,
+        514.9251636401368
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "PromptGallery Pipeline",
+      "bounding": [
+        -169.97588593443643,
+        597.2862856031375,
+        1686.9449150699093,
+        739.1949390716553
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.581645303406646,
+      "offset": [
+        371.645821170274,
+        -45.09125573179683
+      ]
+    },
+    "frontendVersion": "1.44.19",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}
